@@ -1,0 +1,318 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лига Чемпионов в Антикафе Playce — Акция!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050508;
+        }
+        /* Полноэкранный фоновый баннер с фиксированным позиционированием */
+        .bg-fullscreen-banner {
+            background-image: linear-gradient(to bottom, rgba(5, 5, 8, 0.85), rgba(13, 14, 18, 0.95)), url('banner.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        .glow-button {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 35px rgba(220, 38, 38, 0.8);
+        }
+        /* Эффект матового стекла (glassmorphism) для блоков */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .promo-pulse {
+            animation: pulse-slow 2s infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body class="bg-fullscreen-banner text-gray-100 min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <!-- Хедер -->
+    <header class="border-b border-gray-800/60 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between">
+            <!-- Красочное изображение вместо текстового логотипа слева -->
+            <div class="flex items-center space-x-2">
+                <a href="#" class="block h-12 w-36 sm:w-44 overflow-hidden rounded-xl border border-gray-800 relative bg-gray-900">
+                    <!-- Используем картинку banner.jpg, позиционируя её верхнюю часть с красивым логотипом PLAYCE -->
+                    <img src="banner.jpg" alt="Playce Logo" class="absolute w-full h-auto object-cover" style="top: -2%; transform: scale(1.15);">
+                </a>
+                <span class="text-[10px] text-gray-400 uppercase tracking-widest hidden md:inline-block bg-gray-900/80 border border-gray-800 px-2 py-1 rounded-md">антикафе</span>
+            </div>
+            
+            <a href="https://wa.me/77712680080" id="header-whatsapp-link" target="_blank" class="flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 shadow-md">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                <span>Написать нам</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Главный контент -->
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-10 w-full z-10">
+        
+        <!-- Верхнее приветствие и презентация предложения -->
+        <section class="text-center space-y-6 py-6 sm:py-10">
+            <div class="inline-flex items-center space-x-1.5 bg-red-600/20 text-red-400 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-widest border border-red-500/30 promo-pulse mx-auto">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                <span>АКЦИЯ: ТОЛЬКО СЕГОДНЯ!</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Лига Чемпионов в Playce <br> 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-yellow-400">БЕЗЛИМИТ ЗА 3000 ₸!</span>
+            </h1>
+
+            <p class="text-gray-200 text-base sm:text-lg max-w-xl mx-auto drop-shadow-md">
+                Не знаете, где посмотреть долгожданный матч? Все места уже заняты? Приглашаем вас в наше антикафе <strong>Playce</strong>, где трансляция пройдет на большом экране!
+            </p>
+
+            <div class="pt-2">
+                <a href="#booking-form" class="inline-block bg-red-600 hover:bg-red-500 text-white font-bold px-8 py-4 rounded-xl glow-button transition-transform active:scale-95 text-base">
+                    Занять свой диван за 3000 ₸
+                </a>
+            </div>
+        </section>
+
+        <!-- Особенности антикафе (Преимущества) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Экран -->
+            <div class="glass-panel p-6 rounded-2xl flex items-start space-x-4">
+                <div class="p-3 bg-red-500/20 text-red-400 rounded-xl">
+                    <i data-lucide="tv" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-white">Большой экран</h3>
+                    <p class="text-sm text-gray-300 mt-1">Трансляция Лиги Чемпионов на большом проекторе с качественным сочным звуком.</p>
+                </div>
+            </div>
+
+            <!-- PS5 -->
+            <div class="glass-panel p-6 rounded-2xl flex items-start space-x-4">
+                <div class="p-3 bg-purple-500/20 text-purple-400 rounded-xl">
+                    <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-white">Турниры на PS5</h3>
+                    <p class="text-sm text-gray-300 mt-1">Сыграйте с друзьями в FC/FIFA, устройте свой собственный чемпионат до начала матча!</p>
+                </div>
+            </div>
+
+            <!-- Бесплатные угощения -->
+            <div class="glass-panel p-6 rounded-2xl flex items-start space-x-4">
+                <div class="p-3 bg-amber-500/20 text-amber-400 rounded-xl">
+                    <i data-lucide="coffee" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-white">Чай, кофе бесплатно</h3>
+                    <p class="text-sm text-gray-300 mt-1">Абсолютно бесплатно угощаем горячим чаем, зерновым кофе и вкусными печеньками.</p>
+                </div>
+            </div>
+
+            <!-- Еда с собой -->
+            <div class="glass-panel p-6 rounded-2xl flex items-start space-x-4">
+                <div class="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl">
+                    <i data-lucide="utensils" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-white">Еда с собой</h3>
+                    <p class="text-sm text-gray-300 mt-1">Вы можете свободно принести с собой любую еду, пиццу, бургеры или заказать доставку.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Калькулятор тарифа -->
+        <section class="glass-panel p-6 rounded-2xl space-y-6">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-red-500"></i>
+                <h2 class="text-xl font-bold">Рассчитать стоимость по акции</h2>
+            </div>
+            
+            <div class="bg-red-500/15 border border-red-500/20 rounded-xl p-4 text-sm text-red-300 flex items-center space-x-3">
+                <i data-lucide="sparkles" class="w-5 h-5 flex-shrink-0 animate-pulse"></i>
+                <span><strong>Сегодня безлимит по времени!</strong> Наслаждайтесь играми, трансляцией и общением без ограничений за фиксированную стоимость.</span>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Слайдер времени -->
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-300">Планируемое время:</span>
+                        <span class="font-bold text-gray-300" id="hours-display">2 часа</span>
+                    </div>
+                    <input type="range" id="hours-range" min="1" max="6" value="2" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-red-600">
+                    <span class="text-xs text-emerald-400 mt-1.5 block flex items-center gap-1">
+                        <i data-lucide="check-circle" class="w-3.5 h-3.5 inline"></i> Без доплат за дополнительное время!
+                    </span>
+                </div>
+
+                <!-- Слайдер гостей -->
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-300">Количество человек:</span>
+                        <span class="font-bold text-red-400" id="guests-display">3 человека</span>
+                    </div>
+                    <input type="range" id="guests-range" min="1" max="10" value="3" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-red-600">
+                </div>
+
+                <!-- Итог -->
+                <div class="bg-gray-950/80 p-4 rounded-xl flex items-center justify-between border border-gray-800/50">
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider block">Итого к оплате</span>
+                        <span class="text-2xl font-black text-white" id="total-price">9 000 ₸</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-red-400 bg-red-500/10 px-2.5 py-1.5 rounded-full font-extrabold uppercase tracking-wider block">Безлимит 3000 ₸/чел</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма быстрой заявки -->
+        <section id="booking-form" class="glass-panel p-6 rounded-3xl border-2 border-red-600/40 space-y-6 relative">
+            <div class="absolute -top-3 -right-3 bg-red-600 text-white text-xs font-bold uppercase px-3 py-1.5 rounded-lg rotate-3 shadow-lg">
+                Мест мало!
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-2xl font-black">Быстрое бронирование</h2>
+                <p class="text-sm text-gray-300">
+                    Укажите имя и количество человек, чтобы автоматически подготовить сообщение для отправки администратору.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Поле Имя -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">Ваше имя</label>
+                    <input type="text" id="user-name" placeholder="Введите имя..." class="w-full bg-gray-950/70 border border-gray-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Поле Дата -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">Дата матча</label>
+                        <select id="match-date" class="w-full bg-gray-950/70 border border-gray-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                            <option value="Сегодня (по акции)">Сегодня (акция!)</option>
+                            <option value="Завтра">Завтра</option>
+                            <option value="В ближайший игровой день">Игровой день</option>
+                        </select>
+                    </div>
+
+                    <!-- Поле Кол-во человек -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">Сколько вас</label>
+                        <select id="guests-count" class="w-full bg-gray-950/70 border border-gray-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 text-white rounded-xl px-4 py-3 text-sm outline-none transition-all">
+                            <option value="1">1 человек</option>
+                            <option value="2">2 человека</option>
+                            <option value="3" selected>3 человека</option>
+                            <option value="4">4 человека</option>
+                            <option value="5">5 человек</option>
+                            <option value="6+">6+ человек</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Кнопка отправить -->
+                <button onclick="sendToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl flex items-center justify-center space-x-2 transition-colors duration-200 shadow-lg">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Отправить бронь в WhatsApp</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-gray-950/90 border-t border-gray-800/80 py-8 mt-12 z-10">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-4">
+            <p class="text-sm text-gray-400">
+                © 2026 Антикафе Playce. Чай, кофе, игры и прямые футбольные трансляции.
+            </p>
+            <p class="text-xs text-gray-500">
+                Адрес: Абая 139 | Instagram: @anticafe_playce | TikTok: @anticafe_playce | Контакты: +7 706 636 77 07
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Акционный безлимитный тариф на сегодня (в тенге с человека)
+        const PROMO_UNLIMITED_RATE = 3000; 
+
+        const hoursRange = document.getElementById('hours-range');
+        const guestsRange = document.getElementById('guests-range');
+        const hoursDisplay = document.getElementById('hours-display');
+        const guestsDisplay = document.getElementById('guests-display');
+        const totalPrice = document.getElementById('total-price');
+
+        // Рабочий номер WhatsApp
+        const WHATSAPP_PHONE = "77712680080"; 
+
+        // Обновление ссылки в хедере
+        document.getElementById('header-whatsapp-link').href = `https://wa.me/${WHATSAPP_PHONE}`;
+
+        function updateCalculator() {
+            const hours = parseInt(hoursRange.value);
+            const guests = parseInt(guestsRange.value);
+            
+            let hoursText = `${hours} часов`;
+            if (hours === 1) hoursText = '1 час';
+            else if (hours >= 2 && hours <= 4) hoursText = `${hours} часа`;
+
+            let guestsText = `${guests} человек`;
+            if (guests === 1) guestsText = '1 человек';
+            else if (guests >= 2 && guests <= 4) guestsText = `${guests} человека`;
+
+            hoursDisplay.textContent = hoursText;
+            guestsDisplay.textContent = guestsText;
+
+            // Расчет стоимости: фиксированный безлимит за человека
+            const total = guests * PROMO_UNLIMITED_RATE;
+            totalPrice.textContent = `${total.toLocaleString('ru-RU')} ₸`;
+        }
+
+        hoursRange.addEventListener('input', updateCalculator);
+        guestsRange.addEventListener('input', updateCalculator);
+
+        updateCalculator();
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('user-name').value.trim() || 'Гость';
+            const date = document.getElementById('match-date').value;
+            const guests = document.getElementById('guests-count').value;
+
+            const textMessage = `Привет! Хочу забронировать место по акции "БЕЗЛИМИТ за 3000 ₸" на Лигу Чемпионов! ⚽️🔥\n\n👤 Имя: ${name}\n📅 Когда: ${date}\n👥 Компания: ${guests} чел.\n\nЕсть ли еще свободные места?`;
+            
+            const encodedMessage = encodeURIComponent(textMessage);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
+```
